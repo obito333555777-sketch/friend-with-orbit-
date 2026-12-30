@@ -1,0 +1,714 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ORBIT - Connect Beyond Boundaries</title>
+
+<style>
+:root {
+  --blue: #668FEA;
+  --purple: #8B6BCE;
+  --bg: #F5F7FF;
+  --dark: #253451;
+  --white: #FFFFFF;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background: var(--bg);
+  color: var(--dark);
+}
+
+button, input {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+  border: none;
+}
+
+.hidden {
+  display: none !important;
+}
+
+.container {
+  width: 92%;
+  max-width: 1100px;
+  margin: auto;
+}
+
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 0;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 25px;
+  font-weight: bold;
+  letter-spacing: 2px;
+}
+
+.orbit-icon {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: linear-gradient(135deg,var(--blue),var(--purple));
+  color: white;
+  display: grid;
+  place-items: center;
+  font-size: 25px;
+}
+
+.primary {
+  background: linear-gradient(110deg,var(--blue),var(--purple));
+  color: white;
+  padding: 13px 22px;
+  border-radius: 12px;
+  font-weight: bold;
+}
+
+.secondary {
+  background: white;
+  color: var(--dark);
+  border: 1px solid #e3e6f0;
+  padding: 13px 22px;
+  border-radius: 12px;
+}
+
+.hero {
+  text-align: center;
+  padding: 85px 10px 60px;
+}
+
+.hero h1 {
+  font-size: clamp(38px,7vw,70px);
+  margin: 20px 0;
+}
+
+.gradient {
+  background: linear-gradient(100deg,var(--blue),var(--purple));
+  color: transparent;
+  background-clip: text;
+}
+
+.hero p {
+  color: #77809a;
+  line-height: 1.7;
+  max-width: 550px;
+  margin: 0 auto 25px;
+}
+
+.actions {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.features {
+  display: grid;
+  grid-template-columns: repeat(3,1fr);
+  gap: 18px;
+  padding: 30px 0 70px;
+}
+
+.card {
+  background: white;
+  padding: 25px;
+  border-radius: 20px;
+  border: 1px solid #e7eaf4;
+  box-shadow: 0 12px 35px #34447712;
+}
+
+.card h3 {
+  margin: 12px 0;
+}
+
+.card p {
+  color: #77809a;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.auth-box {
+  max-width: 420px;
+  margin: 40px auto;
+  padding: 30px;
+  background: white;
+  border-radius: 20px;
+}
+
+.auth-box h2 {
+  margin: 15px 0;
+}
+
+.field {
+  width: 100%;
+  padding: 14px;
+  margin: 10px 0 17px;
+  border: 1px solid #e2e5ef;
+  border-radius: 10px;
+  outline: none;
+}
+
+.field:focus {
+  border-color: var(--purple);
+}
+
+label {
+  font-size: 14px;
+  font-weight: bold;
+}
+
+.app-layout {
+  display: grid;
+  grid-template-columns: 220px 1fr;
+  gap: 18px;
+  margin: 20px 0 50px;
+}
+
+.sidebar {
+  background: white;
+  padding: 20px;
+  border-radius: 18px;
+}
+
+.nav-btn {
+  width: 100%;
+  text-align: left;
+  background: transparent;
+  padding: 14px;
+  margin: 4px 0;
+  border-radius: 10px;
+  color: var(--dark);
+  font-weight: bold;
+}
+
+.nav-btn:hover,
+.nav-btn.active {
+  background: #eef0ff;
+  color: #6265b4;
+}
+
+.content {
+  background: white;
+  padding: 25px;
+  border-radius: 18px;
+  min-height: 400px;
+}
+
+.dashboard-grid {
+  display: grid;
+  grid-template-columns: repeat(2,1fr);
+  gap: 15px;
+  margin-top: 25px;
+}
+
+.option {
+  background: linear-gradient(135deg,#fff,#f4f4ff);
+  border: 1px solid #e5e8f4;
+  border-radius: 18px;
+  padding: 25px;
+  text-align: left;
+  min-height: 145px;
+}
+
+.option h3 {
+  margin: 12px 0;
+}
+
+.option p {
+  color: #77809a;
+  font-size: 13px;
+}
+
+.chat-box {
+  border: 1px solid #e5e8f4;
+  border-radius: 15px;
+  overflow: hidden;
+  margin-top: 20px;
+}
+
+.messages {
+  height: 350px;
+  overflow-y: auto;
+  padding: 15px;
+  background: #fafbff;
+}
+
+.message {
+  background: white;
+  padding: 12px;
+  border-radius: 12px;
+  margin: 8px 0;
+  width: fit-content;
+  max-width: 85%;
+  overflow-wrap: anywhere;
+}
+
+.message.mine {
+  background: #e9edff;
+  margin-left: auto;
+}
+
+.send-area {
+  display: flex;
+  gap: 8px;
+  padding: 10px;
+}
+
+.send-area input {
+  flex: 1;
+  margin: 0;
+}
+
+.user-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px;
+  border: 1px solid #e5e8f4;
+  border-radius: 12px;
+  margin: 10px 0;
+}
+
+.avatar {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: linear-gradient(135deg,#b8d5ff,#d9c4ff);
+  display: grid;
+  place-items: center;
+  font-weight: bold;
+}
+
+footer {
+  text-align: center;
+  color: #77809a;
+  padding: 25px;
+}
+
+@media(max-width:700px) {
+  .features {
+    grid-template-columns: 1fr;
+  }
+
+  .app-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .dashboard-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .hero {
+    padding-top: 50px;
+  }
+}
+</style>
+</head>
+
+<body>
+<div class="container">
+
+<header>
+  <div class="logo">
+    <div class="orbit-icon">◉</div>
+    ORBIT
+  </div>
+  <button class="secondary" onclick="showLogin()">Login</button>
+</header>
+
+<!-- HOME PAGE -->
+<section id="home">
+
+<div class="hero">
+  <h1>
+    Find Your People.<br>
+    <span class="gradient">Start Connecting.</span>
+  </h1>
+
+  <p>
+    A friendly place to chat one-to-one,
+    meet communities and stay connected.
+    Welcome to ORBIT.
+  </p>
+
+  <div class="actions">
+    <button class="primary" onclick="guestMode()">
+      Explore as Guest
+    </button>
+
+    <button class="secondary" onclick="showLogin()">
+      Login / Register
+    </button>
+  </div>
+</div>
+
+<div class="features">
+  <div class="card">
+    <h2>💬</h2>
+    <h3>Private Chat</h3>
+    <p>Connect with another ORBIT user.</p>
+  </div>
+
+  <div class="card">
+    <h2>👥</h2>
+    <h3>Group Chat</h3>
+    <p>Create and join different communities.</p>
+  </div>
+
+  <div class="card">
+    <h2>🔒</h2>
+    <h3>ORBIT Account</h3>
+    <p>Your own account and profile.</p>
+  </div>
+</div>
+</section>
+
+<!-- LOGIN PAGE -->
+<section id="login" class="hidden">
+<div class="auth-box">
+
+  <div class="logo">◉ ORBIT</div>
+  <h2 id="authTitle">Welcome Back!</h2>
+
+  <div id="registerFields" class="hidden">
+    <label>Full Name</label>
+    <input id="fullName" class="field"
+    placeholder="Enter your name">
+  </div>
+
+  <label>Email</label>
+  <input id="email" class="field"
+  type="email" placeholder="Enter email">
+
+  <label>Password</label>
+  <input id="password" class="field"
+  type="password" placeholder="Enter password">
+
+  <button class="primary" style="width:100%"
+  onclick="loginUser()" id="authButton">
+    Login
+  </button>
+
+  <p style="margin-top:15px">
+    <button class="secondary" onclick="toggleRegister()"
+    id="toggleButton">
+      Create Account
+    </button>
+  </p>
+
+  <button class="secondary" onclick="goHome()"
+  style="margin-top:10px">
+    Back to Home
+  </button>
+
+</div>
+</section>
+
+<!-- MAIN APP -->
+<section id="application" class="hidden">
+
+<div class="app-layout">
+
+<aside class="sidebar">
+  <div class="user-item">
+    <div class="avatar" id="avatar">G</div>
+    <div>
+      <b id="username">Guest</b>
+      <p style="font-size:11px;color:gray" id="userMode">
+        Guest Mode
+      </p>
+    </div>
+  </div>
+
+  <button class="nav-btn active"
+  onclick="openPage('dashboard',this)">🏠 Dashboard</button>
+
+  <button class="nav-btn"
+  onclick="openPage('chat',this)">💬 Chat</button>
+
+  <button class="nav-btn"
+  onclick="openPage('groups',this)">👥 Group Chat</button>
+
+  <button class="nav-btn"
+  onclick="openPage('users',this)">🔍 Users</button>
+
+  <button class="nav-btn"
+  onclick="openPage('profile',this)">👤 Profile</button>
+
+  <button class="nav-btn"
+  onclick="openPage('settings',this)">⚙ Settings</button>
+
+  <button class="nav-btn" onclick="logout()">Logout</button>
+</aside>
+
+<main class="content">
+  <h2 id="pageTitle">Dashboard</h2>
+  <div id="pageContent"></div>
+</main>
+
+</div>
+</section>
+
+<footer>
+  © 2026 ORBIT | Connect • Communicate • Create
+</footer>
+
+</div>
+
+<script>
+let user = null;
+let isRegister = false;
+
+function hideAll() {
+  document.getElementById("home").classList.add("hidden");
+  document.getElementById("login").classList.add("hidden");
+  document.getElementById("application").classList.add("hidden");
+}
+
+function goHome() {
+  hideAll();
+  document.getElementById("home").classList.remove("hidden");
+}
+
+function showLogin() {
+  hideAll();
+  document.getElementById("login").classList.remove("hidden");
+}
+
+function toggleRegister() {
+  isRegister = !isRegister;
+
+  document.getElementById("registerFields")
+  .classList.toggle("hidden",!isRegister);
+
+  document.getElementById("authTitle").textContent =
+  isRegister ? "Create ORBIT Account" : "Welcome Back!";
+
+  document.getElementById("authButton").textContent =
+  isRegister ? "Register" : "Login";
+
+  document.getElementById("toggleButton").textContent =
+  isRegister ? "Already have an account? Login" :
+  "Create Account";
+}
+
+function loginUser() {
+  const email = document.getElementById("email").value.trim();
+  const password = document.getElementById("password").value;
+  const name = document.getElementById("fullName").value.trim();
+
+  if(!email || !password) {
+    alert("Enter email and password");
+    return;
+  }
+
+  if(password.length < 6) {
+    alert("Password must have at least 6 characters");
+    return;
+  }
+
+  if(isRegister && !name) {
+    alert("Enter your name");
+    return;
+  }
+
+  alert("Firebase connection is required for real login. See the setup guide.");
+}
+
+function guestMode() {
+  user = null;
+  openApp(true);
+}
+
+function openApp(guest=false) {
+  hideAll();
+
+  document.getElementById("application")
+  .classList.remove("hidden");
+
+  document.getElementById("username").textContent =
+  guest ? "Guest" : user.name;
+
+  document.getElementById("avatar").textContent =
+  guest ? "G" : user.name[0].toUpperCase();
+
+  document.getElementById("userMode").textContent =
+  guest ? "Guest Mode" : "ORBIT Account";
+
+  openPage("dashboard");
+}
+
+function logout() {
+  user = null;
+  goHome();
+}
+
+function openPage(page,button) {
+
+  document.querySelectorAll(".nav-btn")
+  .forEach(b=>b.classList.remove("active"));
+
+  if(button) button.classList.add("active");
+
+  const title = document.getElementById("pageTitle");
+  const content = document.getElementById("pageContent");
+
+  if(page==="dashboard") {
+    title.textContent="Dashboard";
+
+    content.innerHTML=`
+    <div class="dashboard-grid">
+      <button class="option" onclick="openPage('chat')">
+        <h2>💬</h2>
+        <h3>One-to-One Chat</h3>
+        <p>Private conversations with users.</p>
+      </button>
+
+      <button class="option" onclick="openPage('groups')">
+        <h2>👥</h2>
+        <h3>Group Chat</h3>
+        <p>Connect with multiple users.</p>
+      </button>
+    </div>`;
+  }
+
+  else if(page==="chat") {
+    title.textContent="One-to-One Chat";
+
+    content.innerHTML=`
+    <div class="card">
+      <h3>Private Chat</h3>
+      <p>Search ORBIT users to start a conversation.</p>
+      <input class="field" placeholder="Search username">
+      <p class="muted">Real-time messaging requires Firebase.</p>
+    </div>`;
+  }
+
+  else if(page==="groups") {
+    title.textContent="Group Chat";
+
+    content.innerHTML=`
+    <div class="card">
+      <h3>🌍 ORBIT Main Group</h3>
+      <p>Welcome to the main community.</p>
+      <button class="primary" onclick="openGroup('ORBIT Main Group')">
+        Open Main Group
+      </button>
+    </div>
+
+    <div class="card" style="margin-top:15px">
+      <h3>Create New Group</h3>
+      <input id="groupName" class="field"
+      placeholder="Enter group name">
+      <button class="primary" onclick="createGroup()">
+        Create Group
+      </button>
+      <div id="groupList"></div>
+    </div>`;
+  }
+
+  else if(page==="users") {
+    title.textContent="ORBIT Users";
+    content.innerHTML=`
+    <div class="card">
+      <h3>Find People</h3>
+      <input class="field" placeholder="Search ORBIT username">
+      <p class="muted">User directory requires Firebase.</p>
+    </div>`;
+  }
+
+  else if(page==="profile") {
+    title.textContent="My Profile";
+    content.innerHTML=`
+    <div class="card">
+      <div class="avatar">O</div>
+      <h3>${user ? user.name : "Guest User"}</h3>
+      <p>${user ? user.email : "Guest Mode"}</p>
+    </div>`;
+  }
+
+  else if(page==="settings") {
+    title.textContent="Settings";
+    content.innerHTML=`
+    <div class="card">
+      <h3>Account Settings</h3>
+      <p>Manage your ORBIT experience.</p>
+      <button class="secondary" onclick="logout()">
+        Logout
+      </button>
+    </div>`;
+  }
+}
+
+function createGroup() {
+  if(!user) {
+    alert("Login required to create groups.");
+    return;
+  }
+
+  const name = document.getElementById("groupName").value.trim();
+
+  if(!name) {
+    alert("Enter group name");
+    return;
+  }
+
+  const div=document.createElement("div");
+  div.className="user-item";
+  div.textContent="👥 "+name;
+  document.getElementById("groupList").appendChild(div);
+
+  document.getElementById("groupName").value="";
+}
+
+function openGroup(name) {
+  document.getElementById("pageContent").innerHTML=`
+  <div class="chat-box">
+    <h3 style="padding:15px">${name}</h3>
+    <div class="messages" id="messages">
+      <p class="message">Welcome to ${name}!</p>
+    </div>
+    <div class="send-area">
+      <input id="msg" class="field"
+      placeholder="Write a message">
+      <button class="primary" onclick="sendMessage()">
+        Send
+      </button>
+    </div>
+  </div>`;
+}
+
+function sendMessage() {
+  const input=document.getElementById("msg");
+  const text=input.value.trim();
+
+  if(!text) return;
+
+  const div=document.createElement("div");
+  div.className="message mine";
+  div.textContent=text;
+
+  document.getElementById("messages").appendChild(div);
+  input.value="";
+}
+</script>
+
+</body>
+</html>
